@@ -58,9 +58,7 @@ body {
     border-radius: 8px;
     cursor: pointer;
 }
-#list li:hover {
-    background: var(--border);
-}
+
 
 kbd {
     font-family: inherit;
@@ -74,4 +72,28 @@ kbd {
 
 #overlay.hidden {
     display: none;
+}
+
+#list li.empty {
+    color: var(--text-muted);
+    cursor: default;
+}
+
+#list li.selected {
+    background: var(--border);
+}
+
+header, section, footer {
+    padding: 40px;
+}
+section {
+    min-height: 100vh;
+}
+
+body.light {
+    --bg: #ffffff;
+    --surface: #f5f5f6;
+    --border: #dcdde1;
+    --text: #1a1a1c;
+    --text-muted: #6b6f76;
 }
