@@ -1,20 +1,26 @@
-const appName ="Command Menu";
 let isOpen = false;
-console.log(appName, isOpen);
-isOpen = true;
-console.log(isOpen);
 
-const command = "Switch to Dark Mode";
-const query = "dark";
-console.log(command.includes(query));
-console.log(command.toLowerCase().includes(query));
-console.log(`Running: ${command}`);
+function matches(commandName, typed) {
+    return commandName.toLowerCase().includes(typed.toLowerCase());
+}
+const overlay = document.querySelector("#overlay");
 
-const typed = "LiGHt";
-const commandName = "Switch to Light Mode";
-console.log(commandName.toLowerCase().includes(typed.toLowerCase()));
+function openMenu() {
+    overlay.classList.remove("hidden"); 
+    isOpen = true;
+}
 
-let selectedIndex = 0;
-selectedIndex = 1;
-console.log(selectedIndex);
+function closeMenu() {
+    overlay.classList.add("hidden");
+    isOpen = false;
+}
 
+document.addEventListener("keydown", function (event) {
+    if ((event.ctrlKey || event.metaKey) && event.key === "k") {
+        event.preventDefault();
+        openMenu();
+    }
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
